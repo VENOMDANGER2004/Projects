@@ -1,0 +1,714 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Platform",
+            "dataType": "string",
+            "sourceColumn": "Platform",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Qty Sold",
+            "dataType": "int64",
+            "sourceColumn": "Qty Sold",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "Unit Price",
+            "summarizeBy": "average",
+            "formatString": "\\$#,0.00",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Gross Revenue Amount",
+            "dataType": "double",
+            "sourceColumn": "Gross Revenue Amount",
+            "summarizeBy": "sum",
+            "formatString": "\\$#,0.00",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Discount Rate",
+            "dataType": "double",
+            "sourceColumn": "Discount Rate",
+            "summarizeBy": "average",
+            "formatString": "0%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Discount Value",
+            "dataType": "double",
+            "sourceColumn": "Discount Value",
+            "summarizeBy": "sum",
+            "formatString": "\\$#,0.00",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Net Revenue Amount",
+            "dataType": "double",
+            "sourceColumn": "Net Revenue Amount",
+            "summarizeBy": "sum",
+            "formatString": "\\$#,0.00",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Qty Returned",
+            "dataType": "int64",
+            "sourceColumn": "Qty Returned",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Price Band",
+            "dataType": "string",
+            "sourceColumn": "Price Band",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Discount Band",
+            "dataType": "string",
+            "sourceColumn": "Discount Band",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = SalesStaging,",
+                "    RemovedCategory = Table.RemoveColumns(Source, {\"Category\"})",
+                "in",
+                "    RemovedCategory"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross Revenue",
+            "expression": "SUM ( Sales[Gross Revenue Amount] )",
+            "displayFolder": "1 Revenue",
+            "description": "Units x list price, before discounts.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Net Revenue",
+            "expression": "SUM ( Sales[Net Revenue Amount] )",
+            "displayFolder": "1 Revenue",
+            "description": "Revenue after discounts.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Discount Amount",
+            "expression": "SUM ( Sales[Discount Value] )",
+            "displayFolder": "1 Revenue",
+            "description": "Revenue given away as discounts.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Avg Discount %",
+            "expression": "DIVIDE ( [Discount Amount], [Gross Revenue] )",
+            "displayFolder": "1 Revenue",
+            "description": "Revenue-weighted discount rate.",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Revenue Share %",
+            "expression": "DIVIDE ( [Gross Revenue], CALCULATE ( [Gross Revenue], ALLSELECTED ( Products ) ) )",
+            "displayFolder": "1 Revenue",
+            "description": "Share of gross revenue within the current slicer selection.",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Units Sold",
+            "expression": "SUM ( Sales[Qty Sold] )",
+            "displayFolder": "2 Volume",
+            "description": "Units sold.",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Units Returned",
+            "expression": "SUM ( Sales[Qty Returned] )",
+            "displayFolder": "2 Volume",
+            "description": "Units returned.",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Return Rate %",
+            "expression": "DIVIDE ( [Units Returned], [Units Sold] )",
+            "displayFolder": "2 Volume",
+            "description": "Units returned / units sold.",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Avg Selling Price",
+            "expression": "DIVIDE ( [Gross Revenue], [Units Sold] )",
+            "displayFolder": "2 Volume",
+            "description": "Gross revenue per unit.",
+            "formatString": "\\$#,0.00"
+          },
+          {
+            "name": "Avg Units per Listing",
+            "expression": "AVERAGE ( Sales[Qty Sold] )",
+            "displayFolder": "2 Volume",
+            "description": "Average units per product-week row.",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Weeks in Period",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( Sales[Date] ), REMOVEFILTERS ( Sales ), REMOVEFILTERS ( Products ) )",
+            "displayFolder": "3 Time",
+            "description": "Weekly reporting dates in the date context (ignores product, platform and country filters).",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Weekly Revenue",
+            "expression": "DIVIDE ( [Gross Revenue], [Weeks in Period] )",
+            "displayFolder": "3 Time",
+            "description": "Gross revenue per week: the run-rate used for fair year-over-year comparison.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Peak Week Revenue",
+            "expression": "MAXX ( VALUES ( Sales[Date] ), [Gross Revenue] )",
+            "displayFolder": "3 Time",
+            "description": "Highest single-week gross revenue.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Run-Rate YoY %",
+            "expression": [
+              "VAR _year =",
+              "    IF (",
+              "        HASONEVALUE ( 'Calendar'[Year] ),",
+              "        VALUES ( 'Calendar'[Year] ),",
+              "        MAXX (",
+              "            FILTER (",
+              "                ALL ( 'Calendar'[Year] ),",
+              "                VAR _y = 'Calendar'[Year]",
+              "                RETURN",
+              "                    CALCULATE ( [Weeks in Period], REMOVEFILTERS ( 'Calendar' ), 'Calendar'[Year] = _y ) >= 52",
+              "            ),",
+              "            'Calendar'[Year]",
+              "        )",
+              "    )",
+              "VAR _current =",
+              "    CALCULATE ( [Avg Weekly Revenue], REMOVEFILTERS ( 'Calendar' ), 'Calendar'[Year] = _year )",
+              "VAR _previous =",
+              "    CALCULATE ( [Avg Weekly Revenue], REMOVEFILTERS ( 'Calendar' ), 'Calendar'[Year] = _year - 1 )",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( _previous ), DIVIDE ( _current - _previous, _previous ) )"
+            ],
+            "displayFolder": "3 Time",
+            "description": "Average weekly revenue vs the prior year. Uses the selected year, or the latest full year when none is selected.",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Rolling 13W Avg Revenue",
+            "expression": [
+              "VAR _end = MAX ( 'Calendar'[Date] )",
+              "VAR _window = DATESINPERIOD ( 'Calendar'[Date], _end, -91, DAY )",
+              "VAR _weeks = CALCULATE ( [Weeks in Period], _window )",
+              "VAR _revenue = CALCULATE ( [Gross Revenue], _window )",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( [Gross Revenue] ) && _weeks = 13, DIVIDE ( _revenue, 13 ) )"
+            ],
+            "displayFolder": "3 Time",
+            "description": "13-week rolling average of weekly gross revenue.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Seasonality vs Avg %",
+            "expression": [
+              "VAR _overall = CALCULATE ( [Avg Weekly Revenue], ALLSELECTED ( 'Calendar' ) )",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( [Avg Weekly Revenue] ), DIVIDE ( [Avg Weekly Revenue], _overall ) - 1 )"
+            ],
+            "displayFolder": "3 Time",
+            "description": "Average weekly revenue of the period vs the average week of the whole selection.",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Above Avg Month %",
+            "expression": "VAR _d = [Seasonality vs Avg %] RETURN IF ( _d >= 0, _d )",
+            "displayFolder": "3 Time",
+            "description": "Seasonality index when above the average week (teal bars).",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Below Avg Month %",
+            "expression": "VAR _d = [Seasonality vs Avg %] RETURN IF ( _d < 0, _d )",
+            "displayFolder": "3 Time",
+            "description": "Seasonality index when below the average week (orange bars).",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Active Products",
+            "expression": "DISTINCTCOUNT ( Sales[Product] )",
+            "displayFolder": "4 Product",
+            "description": "Products with sales in the current context.",
+            "formatString": "0"
+          },
+          {
+            "name": "Revenue per Product",
+            "expression": "DIVIDE ( [Gross Revenue], [Active Products] )",
+            "displayFolder": "4 Product",
+            "description": "Gross revenue divided by the number of products.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Top Product",
+            "expression": [
+              "MAXX (",
+              "    TOPN ( 1, FILTER ( VALUES ( Products[Product] ), NOT ISBLANK ( [Gross Revenue] ) ), [Gross Revenue] ),",
+              "    Products[Product]",
+              ")"
+            ],
+            "displayFolder": "4 Product",
+            "description": "Product with the highest gross revenue."
+          },
+          {
+            "name": "Top 5 Product Share %",
+            "expression": [
+              "DIVIDE (",
+              "    SUMX ( TOPN ( 5, VALUES ( Products[Product] ), [Gross Revenue] ), [Gross Revenue] ),",
+              "    [Gross Revenue]",
+              ")"
+            ],
+            "displayFolder": "4 Product",
+            "description": "Share of gross revenue earned by the five best products.",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Amazon Revenue",
+            "expression": "CALCULATE ( [Gross Revenue], KEEPFILTERS ( Sales[Platform] = \"Amazon\" ) )",
+            "displayFolder": "5 Channel",
+            "description": "Gross revenue on Amazon.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Walmart Revenue",
+            "expression": "CALCULATE ( [Gross Revenue], KEEPFILTERS ( Sales[Platform] = \"Walmart\" ) )",
+            "displayFolder": "5 Channel",
+            "description": "Gross revenue on Walmart.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "iHerb Revenue",
+            "expression": "CALCULATE ( [Gross Revenue], KEEPFILTERS ( Sales[Platform] = \"iHerb\" ) )",
+            "displayFolder": "5 Channel",
+            "description": "Gross revenue on iHerb.",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Leading Platform",
+            "expression": [
+              "MAXX (",
+              "    TOPN ( 1, FILTER ( VALUES ( Sales[Platform] ), NOT ISBLANK ( [Gross Revenue] ) ), [Gross Revenue] ),",
+              "    Sales[Platform]",
+              ")"
+            ],
+            "displayFolder": "5 Channel",
+            "description": "Platform with the highest gross revenue."
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = SalesStaging,",
+                "    ProductCategory = Table.Distinct(Table.SelectColumns(Source, {\"Product\", \"Category\"})),",
+                "    Sorted = Table.Sort(ProductCategory, {{\"Category\", Order.Ascending}, {\"Product\", Order.Ascending}})",
+                "in",
+                "    Sorted"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Month Num",
+            "dataType": "int64",
+            "sourceColumn": "Month Num",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true,
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "Month Num",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Month Start",
+            "dataType": "dateTime",
+            "sourceColumn": "Month Start",
+            "summarizeBy": "none",
+            "formatString": "mmm yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Week Start",
+            "dataType": "dateTime",
+            "sourceColumn": "Week Start",
+            "summarizeBy": "none",
+            "formatString": "dd mmm yyyy",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Year Month",
+            "dataType": "string",
+            "sourceColumn": "Year Month",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    StartDate = #date(2020, 1, 1),",
+                "    EndDate = #date(2025, 12, 31),",
+                "    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),",
+                "    AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}),",
+                "    Typed = Table.TransformColumnTypes(AsTable, {{\"Date\", type date}}),",
+                "    AddYear = Table.AddColumn(Typed, \"Year\", each Date.Year([Date]), Int64.Type),",
+                "    AddQuarter = Table.AddColumn(AddYear, \"Quarter\", each \"Q\" & Text.From(Date.QuarterOfYear([Date])), type text),",
+                "    AddMonthNum = Table.AddColumn(AddQuarter, \"Month Num\", each Date.Month([Date]), Int64.Type),",
+                "    AddMonth = Table.AddColumn(AddMonthNum, \"Month\", each Date.ToText([Date], \"MMM\", \"en-US\"), type text),",
+                "    AddMonthStart = Table.AddColumn(AddMonth, \"Month Start\", each Date.StartOfMonth([Date]), type date),",
+                "    AddWeekStart = Table.AddColumn(AddMonthStart, \"Week Start\", each Date.StartOfWeek([Date], Day.Monday), type date),",
+                "    AddYearMonth = Table.AddColumn(AddWeekStart, \"Year Month\", each Date.ToText([Date], \"yyyy-MM\", \"en-US\"), type text)",
+                "in",
+                "    AddYearMonth"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "b1cf50ff-8d3b-49ee-a1bc-3ba9564aaf13",
+        "fromTable": "Sales",
+        "fromColumn": "Date",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "43782d60-b07c-4bda-9c48-d9c287f6472a",
+        "fromTable": "Sales",
+        "fromColumn": "Product",
+        "toTable": "Products",
+        "toColumn": "Product"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "CsvSource",
+        "kind": "m",
+        "expression": "\"https://raw.githubusercontent.com/VENOMDANGER2004/Projects/main/Wellness-Supplement-Sales-Analysis/data/processed/supplement_sales_clean.csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      },
+      {
+        "name": "SalesStaging",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    // CsvSource is a URL (default: this GitHub repo) or a local file path",
+          "    RawFile = if Text.StartsWith(CsvSource, \"http\") then Web.Contents(CsvSource) else File.Contents(CsvSource),",
+          "    Source = Csv.Document(RawFile, [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+          "    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+          "    ChangedTypes = Table.TransformColumnTypes(",
+          "        PromotedHeaders,",
+          "        {",
+          "            {\"Date\", type date}, {\"Product\", type text}, {\"Category\", type text}, {\"Country\", type text},",
+          "            {\"Platform\", type text}, {\"Units Sold\", Int64.Type}, {\"Unit Price\", type number},",
+          "            {\"Gross Revenue\", type number}, {\"Discount Rate\", type number}, {\"Discount Amount\", type number},",
+          "            {\"Net Revenue\", type number}, {\"Units Returned\", Int64.Type}, {\"Price Band\", type text},",
+          "            {\"Discount Band\", type text}",
+          "        },",
+          "        \"en-US\"",
+          "    ),",
+          "    // fact columns are renamed so that the DAX measures can use the business names",
+          "    RenamedColumns = Table.RenameColumns(",
+          "        ChangedTypes,",
+          "        {",
+          "            {\"Units Sold\", \"Qty Sold\"}, {\"Units Returned\", \"Qty Returned\"},",
+          "            {\"Gross Revenue\", \"Gross Revenue Amount\"}, {\"Net Revenue\", \"Net Revenue Amount\"},",
+          "            {\"Discount Amount\", \"Discount Value\"}",
+          "        }",
+          "    )",
+          "in",
+          "    RenamedColumns"
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"CsvSource\", \"SalesStaging\", \"Sales\", \"Products\", \"Calendar\"]"
+      }
+    ]
+  }
+}

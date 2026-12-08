@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Power BI project local files (not shared)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
